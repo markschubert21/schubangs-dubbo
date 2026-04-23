@@ -1,0 +1,11 @@
+{
+  "name": "schubangs-dubbo",
+  "version": "1.0.0",
+  "description": "The SchuBangs Do Dubbo - family road trip website",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
