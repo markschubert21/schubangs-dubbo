@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1A1A2E">
 <title>The SchuBangs Do Dubbo 🦒</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -21,19 +24,23 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
 
 body {
   font-family: 'Baloo 2', cursive;
   background: var(--cream);
   color: var(--night);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* HERO */
 .hero {
   position: relative;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -146,6 +153,7 @@ body[data-time="dusk"] .stars { opacity: 1; }
   top: 12px;
   left: 12px;
   background: rgba(0,0,0,0.4);
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   color: #fff;
   padding: 0.35rem 0.75rem;
@@ -233,6 +241,7 @@ body[data-time="dusk"] .stars { opacity: 1; }
   align-items: center;
   gap: 0.5rem;
   background: rgba(0,0,0,0.4);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(255,255,255,0.15);
   color: #fff;
@@ -305,7 +314,8 @@ nav a {
   transition: background 0.2s, color 0.2s, transform 0.15s;
   background: rgba(255,255,255,0.06);
 }
-nav a:hover { background: var(--savanna); color: var(--night); transform: scale(1.05); }
+nav a:hover, nav a:active { background: var(--savanna); color: var(--night); transform: scale(1.05); }
+@media (hover: none) { nav a:hover { background: rgba(255,255,255,0.06); color: #fff; transform: none; } }
 
 /* SECTIONS */
 .sec-label {
@@ -353,7 +363,8 @@ nav a:hover { background: var(--savanna); color: var(--night); transform: scale(
   text-align: center;
   transition: transform 0.2s, background 0.2s, border-color 0.2s;
 }
-.animal-card:hover { transform: translateY(-6px) scale(1.03); background: rgba(200,135,58,0.15); border-color: var(--savanna); }
+.animal-card:hover, .animal-card:active { transform: translateY(-6px) scale(1.03); background: rgba(200,135,58,0.15); border-color: var(--savanna); }
+@media (hover: none) { .animal-card:hover { transform: none; background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.08); } }
 .animal-emoji { font-size: 2.8rem; display: block; margin-bottom: 0.4rem; }
 .animal-name { font-family: 'Bebas Neue', cursive; font-size: 1.05rem; color: var(--dust); letter-spacing: 1px; display: block; }
 .animal-fact { font-size: 0.72rem; color: #94a3b8; margin-top: 0.2rem; line-height: 1.3; }
@@ -381,6 +392,65 @@ nav a:hover { background: var(--savanna); color: var(--night); transform: scale(
   transition: transform 0.15s, box-shadow 0.15s;
 }
 .btn-zoo:hover { transform: scale(1.04); box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+
+/* ZOO ACTIVITIES */
+.zoo-acts-section { background: linear-gradient(135deg, #1a3020, #0f1c18); padding: 3rem 1.5rem; }
+.zoo-acts-inner { max-width: 900px; margin: 0 auto; }
+.act-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+.act-tab {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  padding: 0.4rem 1.1rem;
+  border-radius: 8px;
+  border: 2px solid rgba(255,255,255,0.15);
+  color: #94a3b8;
+  cursor: pointer;
+  background: transparent;
+  transition: all 0.2s;
+}
+.act-tab.active { background: var(--grass); border-color: var(--grass); color: var(--night); }
+.act-list { display: none; }
+.act-list.active { display: block; }
+.act-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  background: rgba(255,255,255,0.04);
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+  margin-bottom: 0.5rem;
+  border: 1px solid rgba(255,255,255,0.06);
+  transition: transform 0.15s, background 0.15s;
+}
+.act-row:hover { transform: translateX(4px); background: rgba(122,182,72,0.1); }
+.act-row .act-icon { font-size: 1.8rem; flex-shrink: 0; line-height: 1; }
+.act-row h4 { font-family: 'Bebas Neue', cursive; font-size: 1rem; color: var(--dust); letter-spacing: 0.5px; }
+.act-row p { font-size: 0.78rem; color: #94a3b8; line-height: 1.4; }
+.act-badge {
+  display: inline-block;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  margin-top: 0.2rem;
+}
+.badge-free { background: rgba(74,222,128,0.15); color: #4ade80; }
+.badge-book { background: rgba(251,191,36,0.15); color: #fbbf24; }
+.bike-banner {
+  background: linear-gradient(135deg, var(--grass), #4a8020);
+  border-radius: 20px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+.bike-banner .bike-emoji { font-size: 3rem; }
+.bike-banner h3 { font-family: 'Bebas Neue', cursive; font-size: 1.5rem; color: #fff; }
+.bike-banner p { font-size: 0.85rem; color: rgba(255,255,255,0.9); }
 
 /* BATHURST */
 .bathurst-section {
@@ -469,6 +539,7 @@ nav a:hover { background: var(--savanna); color: var(--night); transform: scale(
 .weather-strip::-webkit-scrollbar-thumb{background:#94a3b8;border-radius:4px;}
 .wcard {
   background: rgba(255,255,255,0.8);
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   border-radius: 18px;
   padding: 1rem;
@@ -657,6 +728,7 @@ nav a:hover { background: var(--savanna); color: var(--night); transform: scale(
 .games-inner { max-width: 500px; margin: 0 auto; text-align: center; }
 .game-card {
   background: rgba(255,255,255,0.15);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255,255,255,0.25);
   border-radius: 24px;
@@ -698,7 +770,9 @@ footer strong { color: var(--dust); font-family: 'Bebas Neue', cursive; font-siz
 /* ═══════════════════════════════════════════════
    ANIMAL LEAP OVERLAY
 ═══════════════════════════════════════════════ */
-.animal-card { cursor: pointer; position: relative; }
+.animal-card { cursor: pointer; position: relative; touch-action: manipulation; }
+.check-item { touch-action: manipulation; }
+.pub-tab, .act-tab, .btn-next, .btn-zoo { touch-action: manipulation; }
 .animal-card::after {
   content: '👆 TAP!';
   position: absolute;
@@ -716,7 +790,7 @@ footer strong { color: var(--dust); font-family: 'Bebas Neue', cursive; font-siz
 
 .leap-overlay {
   position: fixed;
-  inset: 0;
+  top: 0; left: 0; right: 0; bottom: 0;
   z-index: 9999;
   display: none;
   align-items: center;
@@ -724,6 +798,8 @@ footer strong { color: var(--dust); font-family: 'Bebas Neue', cursive; font-siz
   background: radial-gradient(circle, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.9) 100%);
   cursor: pointer;
   overflow: hidden;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
 }
 .leap-overlay.active { display: flex; }
 
@@ -940,7 +1016,9 @@ footer strong { color: var(--dust); font-family: 'Bebas Neue', cursive; font-siz
 <nav>
   <a href="#countdown">⏱️ Countdown</a>
   <a href="#zoo">🦒 Zoo</a>
+  <a href="#zoo-acts">🗓️ Zoo Day</a>
   <a href="#bathurst">🏁 Bathurst</a>
+  <a href="#caves">🦇 Caves</a>
   <a href="#route">🗺️ Route</a>
   <a href="#weather">🌤️ Weather</a>
   <a href="#traffic">🚦 Traffic</a>
@@ -981,10 +1059,88 @@ footer strong { color: var(--dust); font-family: 'Bebas Neue', cursive; font-siz
     <div class="zoo-cta">
       <div class="zoo-cta-text">
         <h3>🎟️ Book Your Zoo Tickets Now!</h3>
-        <p>Open range zoo — arrive early for the best animal encounters. Full day needed.</p>
+        <p>Saturday afternoon arrival + full day Sunday on bikes! 🚲 The best way to explore.</p>
       </div>
       <a class="btn-zoo" href="https://taronga.org.au/western-plains-zoo" target="_blank">Book Tickets →</a>
     </div>
+  </div>
+</section>
+
+<section class="zoo-acts-section" id="zoo-acts">
+  <div class="zoo-acts-inner">
+    <div class="sec-label" style="color:var(--grass);">🗓️ What's On at the Zoo</div>
+    <div class="sec-title light">Daily <span style="color:var(--grass);">Activities</span></div>
+
+    <div class="bike-banner">
+      <div class="bike-emoji">🚲</div>
+      <div>
+        <h3>Explore by Bike — Our Plan for Sunday!</h3>
+        <p>The 5.5km sealed circuit is perfect for cycling. Hire bikes at the entrance and discover smaller trails off the main route. Half-day or full-day hire available. Electric carts also available if legs get tired!</p>
+      </div>
+    </div>
+
+    <div class="act-tabs">
+      <button class="act-tab active" onclick="showActs('keeper', this)">🎤 Keeper Talks</button>
+      <button class="act-tab" onclick="showActs('encounters', this)">🤝 Encounters</button>
+      <button class="act-tab" onclick="showActs('exhibits', this)">🌍 Exhibits</button>
+      <button class="act-tab" onclick="showActs('family', this)">👨‍👩‍👧‍👦 Family Fun</button>
+    </div>
+
+    <div style="background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);border-radius:12px;padding:0.75rem 1rem;margin-bottom:1rem;display:flex;align-items:center;gap:0.6rem;">
+      <span style="font-size:1.3rem;">📱</span>
+      <p style="font-size:0.78rem;color:#fbbf24;font-weight:600;margin:0;">Times below are typical winter schedule — confirm on the day via the <a href="https://apps.apple.com/au/app/taronga-western-plains-zoo/id1436807656" target="_blank" style="color:#4ade80;text-decoration:underline;">Taronga App</a> or the zoo map at the gate. Times shift by season & staffing.</p>
+    </div>
+    <div class="act-list active" id="acts-keeper">
+      <div class="act-row"><div class="act-icon">🐘</div><div><h4>Elephant Keeper Talk <span style="color:var(--grass);font-family:'Baloo 2';font-size:0.75rem;">· 9:30 AM</span></h4><p>Meet the Asian Elephant herd including youngest member Kanlaya. Learn about their intelligence and conservation.</p><span class="act-badge badge-free">FREE WITH ENTRY</span></div></div>
+      <div class="act-row"><div class="act-icon">🦛</div><div><h4>Hippo Feed <span style="color:var(--grass);font-family:'Baloo 2';font-size:0.75rem;">· 10:00 AM</span></h4><p>Watch these gentle giants enjoy their feeding time. They can hold their breath for 5 minutes!</p><span class="act-badge badge-free">FREE WITH ENTRY</span></div></div>
+      <div class="act-row"><div class="act-icon">🦎</div><div><h4>Ring-tailed Lemur Feed <span style="color:var(--grass);font-family:'Baloo 2';font-size:0.75rem;">· 10:15 AM</span></h4><p>Watch these iconic primates leap, climb and explore during their feeding session.</p><span class="act-badge badge-free">FREE WITH ENTRY</span></div></div>
+      <div class="act-row"><div class="act-icon">🦏</div><div><h4>Black Rhino Keeper Talk <span style="color:var(--grass);font-family:'Baloo 2';font-size:0.75rem;">· 10:30 AM</span></h4><p>Solitary and powerful. Learn about their horns, behaviour and morning feeding routine.</p><span class="act-badge badge-free">FREE WITH ENTRY</span></div></div>
+      <div class="act-row"><div class="act-icon">🦦</div><div><h4>Otter Feed <span style="color:var(--grass);font-family:'Baloo 2';font-size:0.75rem;">· 10:45 AM</span></h4><p>Meet the Asian Small-clawed Otter family — watch them play, splash and explore at feeding time.</p><span class="act-badge badge-free">FREE WITH ENTRY</span></div></div>
+      <div class="act-row"><div class="act-icon">🐆</div><div><h4>Cheetah Keeper Talk <span style="color:var(--grass);font-family:'Baloo 2';font-size:0.75rem;">· 11:00 AM</span></h4><p>Watch them feed and learn about their incredible speed, distinctive spots and social dynamics.</p><span class="act-badge badge-free">FREE WITH ENTRY</span></div></div>
+      <div class="act-row"><div class="act-icon">🐒</div><div><h4>Spider Monkey Feed <span style="color:var(--grass);font-family:'Baloo 2';font-size:0.75rem;">· 11:15 AM</span></h4><p>Watch them use their tails to grab food while swinging on ropes above the water.</p><span class="act-badge badge-free">FREE WITH ENTRY</span></div></div>
+      <div class="act-row"><div class="act-icon">🐅</div><div><h4>Sumatran Tiger Keeper Talk <span style="color:var(--grass);font-family:'Baloo 2';font-size:0.75rem;">· 11:30 AM</span></h4><p>Critically endangered — fewer than 400 left in the wild. Feeding time and conservation stories.</p><span class="act-badge badge-free">FREE WITH ENTRY</span></div></div>
+      <div class="act-row"><div class="act-icon">🐿️</div><div><h4>Meerkat Keeper Talk <span style="color:var(--grass);font-family:'Baloo 2';font-size:0.75rem;">· 12:00 PM</span></h4><p>Observe the mob eating and learn about their incredible social structure and eyesight.</p><span class="act-badge badge-free">FREE WITH ENTRY</span></div></div>
+      <div class="act-row"><div class="act-icon">🦁</div><div><h4>African Lion Keeper Talk <span style="color:var(--grass);font-family:'Baloo 2';font-size:0.75rem;">· 12:30 PM</span></h4><p>Watch lion cubs Kaari, Mzuri and Nguvu roaming Lion Pride Lands. Learn about pride dynamics.</p><span class="act-badge badge-free">FREE WITH ENTRY</span></div></div>
+      <div class="act-row"><div class="act-icon">🐒</div><div><h4>Siamang Keeper Talk <span style="color:var(--grass);font-family:'Baloo 2';font-size:0.75rem;">· 1:00 PM</span></h4><p>The second loudest primates on earth! Hear their territorial calls echo across the zoo.</p><span class="act-badge badge-free">FREE WITH ENTRY</span></div></div>
+      <div class="act-row"><div class="act-icon">🐢</div><div><h4>Galapagos Tortoise Keeper Talk <span style="color:var(--grass);font-family:'Baloo 2';font-size:0.75rem;">· 1:30 PM</span></h4><p>These ancient creatures can live up to 150 years. Meet the zoo's resident giants.</p><span class="act-badge badge-free">FREE WITH ENTRY</span></div></div>
+      <div class="act-row"><div class="act-icon">😈</div><div><h4>Tasmanian Devil Keeper Talk <span style="color:var(--grass);font-family:'Baloo 2';font-size:0.75rem;">· 2:00 PM</span></h4><p>Meet three females — Blaze, Devon and Sam. Learn about the fight to save them from facial tumour disease.</p><span class="act-badge badge-free">FREE WITH ENTRY</span></div></div>
+      <div class="act-row"><div class="act-icon">🦆</div><div><h4>Platypus Rescue HQ Keeper Talk <span style="color:var(--grass);font-family:'Baloo 2';font-size:0.75rem;">· 2:30 PM</span></h4><p>Meet Mackenzie the platypus at the world's largest purpose-built platypus conservation centre.</p><span class="act-badge badge-free">FREE WITH ENTRY</span></div></div>
+    </div>
+
+    <div class="act-list" id="acts-encounters">
+      <div class="act-row"><div class="act-icon">🌅</div><div><h4>Early Morning Walk <span style="color:var(--grass);font-family:'Baloo 2';font-size:0.75rem;">· 6:45 AM (Weekends)</span></h4><p>Experience the zoo before it opens to the public. See the animals at their most active as the sun rises.</p><span class="act-badge badge-book">PRE-BOOK</span></div></div>
+      <div class="act-row"><div class="act-icon">🦒</div><div><h4>Giraffe Encounter <span style="color:var(--grass);font-family:'Baloo 2';font-size:0.75rem;">· 9:45 AM &amp; 1:45 PM</span></h4><p>Stand tall with a giraffe! Get up close for an unforgettable face-to-face experience with these gentle giants.</p><span class="act-badge badge-book">PRE-BOOK</span></div></div>
+      <div class="act-row"><div class="act-icon">🐘</div><div><h4>Elephant Bath Experience <span style="color:var(--grass);font-family:'Baloo 2';font-size:0.75rem;">· 10:00 AM</span></h4><p>Help bathe an Asian Elephant — a once-in-a-lifetime hands-on experience with these incredible animals.</p><span class="act-badge badge-book">PRE-BOOK</span></div></div>
+      <div class="act-row"><div class="act-icon">🚛</div><div><h4>Savannah Safari Tour <span style="color:var(--grass);font-family:'Baloo 2';font-size:0.75rem;">· 10:30 AM &amp; 2:00 PM</span></h4><p>Climb aboard a Safari truck for a guided tour among herds of African animals on the open savannah.</p><span class="act-badge badge-book">PRE-BOOK</span></div></div>
+      <div class="act-row"><div class="act-icon">🐿️</div><div><h4>Meerkat Encounter <span style="color:var(--grass);font-family:'Baloo 2';font-size:0.75rem;">· 11:30 AM</span></h4><p>Meet a meerkat up close! These charismatic little creatures are full of personality.</p><span class="act-badge badge-book">PRE-BOOK</span></div></div>
+      <div class="act-row"><div class="act-icon">🦁</div><div><h4>Lion Pride Lands Patrol <span style="color:var(--grass);font-family:'Baloo 2';font-size:0.75rem;">· 12:00 PM</span></h4><p>Go behind the scenes at Lion Pride Lands for an exclusive tour with the keeper team.</p><span class="act-badge badge-book">PRE-BOOK</span></div></div>
+      <div class="act-row"><div class="act-icon">🏥</div><div><h4>Wildlife Hospital Tour <span style="color:var(--grass);font-family:'Baloo 2';font-size:0.75rem;">· 1:00 PM</span></h4><p>Go behind the scenes and see how talented vets heal the wild. Observe real veterinary procedures.</p><span class="act-badge badge-book">PRE-BOOK</span></div></div>
+    </div>
+
+    <div class="act-list" id="acts-exhibits">
+      <div class="act-row"><div class="act-icon">🌍</div><div><h4>African Savannah</h4><p>Giraffes, Zebras, White Rhinos, Ostriches and Elands roaming together on the open plains. The largest exhibit.</p></div></div>
+      <div class="act-row"><div class="act-icon">🦁</div><div><h4>Lion Pride Lands</h4><p>State-of-the-art exhibit with viewing windows and platforms. Home to cubs Kaari, Mzuri and Nguvu.</p></div></div>
+      <div class="act-row"><div class="act-icon">🌏</div><div><h4>Wild Asia</h4><p>Asian Elephants, Sumatran Tigers, Greater One-horned Rhinos and Asian Water Buffalo.</p></div></div>
+      <div class="act-row"><div class="act-icon">🐒</div><div><h4>Primate Islands</h4><p>Spider Monkeys and Black & White Ruffed Lemurs on islands surrounded by Savannah Lake.</p></div></div>
+      <div class="act-row"><div class="act-icon">🦆</div><div><h4>Platypus Rescue HQ</h4><p>World's largest purpose-built platypus conservation centre. Home to Mackenzie the platypus.</p></div></div>
+      <div class="act-row"><div class="act-icon">🏥</div><div><h4>Wildlife Hospital</h4><p>Observation area where you can watch vets treating zoo animals and injured native wildlife.</p></div></div>
+      <div class="act-row"><div class="act-icon">🐕</div><div><h4>African Wild Dog Exhibit</h4><p>One of Africa's most endangered predators. Watch the pack's incredible social dynamics.</p></div></div>
+      <div class="act-row"><div class="act-icon">🐆</div><div><h4>Cheetah Run</h4><p>See the world's fastest land animal up close. 0-100km/h in just 3 seconds.</p></div></div>
+      <div class="act-row"><div class="act-icon">🦏</div><div><h4>Black Rhino Sanctuary</h4><p>Critically endangered — one of the rarest large mammals on Earth. Solitary and powerful.</p></div></div>
+      <div class="act-row"><div class="act-icon">🐊</div><div><h4>Australian Precinct</h4><p>Tasmanian Devils, Koalas, Emus and native wildlife. A taste of the best Australian fauna.</p></div></div>
+    </div>
+
+    <div class="act-list" id="acts-family">
+      <div class="act-row"><div class="act-icon">💦</div><div><h4>The Waterhole — Water Play Area</h4><p>African waterhole themed splash pad with animal sculptures. Perfect for kids to cool off! Cafe next door for parents.</p><span class="act-badge badge-free">FREE WITH ENTRY</span></div></div>
+      <div class="act-row"><div class="act-icon">🚣</div><div><h4>Pedal Boat Hire</h4><p>30-minute pedal around Primate Islands on Savannah Lake. See Spider Monkeys and Lemurs from the water!</p><span class="act-badge badge-book">HIRE AT ZOO</span></div></div>
+      <div class="act-row"><div class="act-icon">🚲</div><div><h4>Bike Hire</h4><p>Explore the 5.5km circuit and smaller trails on two wheels. Half-day and full-day options available.</p><span class="act-badge badge-book">HIRE AT ZOO</span></div></div>
+      <div class="act-row"><div class="act-icon">🛒</div><div><h4>Electric Cart Hire</h4><p>Hop on and off all around the circuit. Great if little legs get tired! Half-day or full-day.</p><span class="act-badge badge-book">HIRE AT ZOO</span></div></div>
+      <div class="act-row"><div class="act-icon">🍽️</div><div><h4>Cafe Wild</h4><p>Modern Australian food overlooking Primate Islands. Great coffee and kids menu available.</p></div></div>
+      <div class="act-row"><div class="act-icon">🏕️</div><div><h4>Zoofari Lodge</h4><p>Luxury tented lodges overlooking the African Savannah. All-inclusive overnight safari experience.</p><span class="act-badge badge-book">PRE-BOOK</span></div></div>
+      <div class="act-row"><div class="act-icon">⛺</div><div><h4>Billabong Camp</h4><p>Overnight immersive camping for ages 5+. Lions roar at night! Includes complimentary meals.</p><span class="act-badge badge-book">PRE-BOOK</span></div></div>
+    </div>
+
+    <p class="api-note" style="color:#64748b;margin-top:1rem;">Activities sourced from <a href="https://taronga.org.au/dubbo-zoo" target="_blank" style="color:var(--grass);">taronga.org.au</a> · Check zoo map on arrival for today's times · Download the Taronga app for live schedule</p>
   </div>
 </section>
 
@@ -1010,6 +1166,28 @@ footer strong { color: var(--dust); font-family: 'Bebas Neue', cursive; font-siz
 
 <div class="stripe-divider"></div>
 
+<section class="zoo-section" id="caves" style="background:linear-gradient(135deg, #1a2f4a, #0f1c30);">
+  <div class="zoo-inner">
+    <div class="sec-label" style="color:var(--savanna);">🦇 Monday Morning</div>
+    <div class="sec-title light">Wellington <span style="color:var(--dust);">Caves</span></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;margin-bottom:1.5rem;">
+      <div class="animal-card" style="cursor:default;"><span class="animal-emoji">⛪</span><span class="animal-name">Cathedral Cave</span><p class="animal-fact">Massive limestone cathedral chamber — one of the largest in Australia</p></div>
+      <div class="animal-card" style="cursor:default;"><span class="animal-emoji">🦴</span><span class="animal-name">Fossil Cave</span><p class="animal-fact">Home to megafauna fossils including the giant Diprotodon</p></div>
+      <div class="animal-card" style="cursor:default;"><span class="animal-emoji">💎</span><span class="animal-name">Phosphate Mine</span><p class="animal-fact">Unique underground mine tour with stunning formations</p></div>
+      <div class="animal-card" style="cursor:default;"><span class="animal-emoji">🏊</span><span class="animal-name">Japanese Garden</span><p class="animal-fact">Beautiful gardens surrounding the caves complex</p></div>
+    </div>
+    <div class="zoo-cta" style="background:linear-gradient(135deg, #5C3D1E, #3a2510);">
+      <div class="zoo-cta-text">
+        <h3>🕤 Monday 9:30 AM — Before Heading Home</h3>
+        <p>~1 hour south of Dubbo on the Mitchell Highway. Perfect stop on the way back to Sydney!</p>
+      </div>
+      <a class="btn-zoo" href="https://www.wellingtoncaves.com.au" target="_blank">Book Tour →</a>
+    </div>
+  </div>
+</section>
+
+<div class="stripe-divider"></div>
+
 <section class="route-section" id="route">
   <div class="route-inner">
     <div class="sec-label accent">🗺️ The Journey</div>
@@ -1019,10 +1197,14 @@ footer strong { color: var(--dust); font-family: 'Bebas Neue', cursive; font-siz
       <div class="titem"><div class="tdot-col"><div class="tdot" style="background:#dcfce7;">🌿</div><div class="tconnect"></div></div><div class="tcontent"><strong>Bells Line of Way</strong><span>Scenic mountain drive. ~1.5 hrs. Watch for wombats at dusk!</span></div></div>
       <div class="titem"><div class="tdot-col"><div class="tdot" style="background:#fef9c3;">🌺</div><div class="tconnect"></div></div><div class="tcontent"><strong>Mt Tomah Botanic Garden</strong><span>Optional leg stretch. Incredible Blue Mountains views.</span></div></div>
       <div class="titem"><div class="tdot-col"><div class="tdot" style="background:#ffedd5;">⛽</div><div class="tconnect"></div></div><div class="tcontent"><strong>Lithgow — Fuel & Snacks</strong><span>Last big servo before Bathurst. ~3 hrs from home.</span></div></div>
-      <div class="titem"><div class="tdot-col"><div class="tdot" style="background:#fee2e2;">🏁</div><div class="tconnect"></div></div><div class="tcontent"><strong>Bathurst — Friday Night 🏁</strong><span>Check in, pub dinner. ~4 hrs total from Wahroonga.</span></div></div>
+      <div class="titem"><div class="tdot-col"><div class="tdot" style="background:#fee2e2;">🏁</div><div class="tconnect"></div></div><div class="tcontent"><strong>Bathurst — Friday Night 🏁</strong><span>Check in at The Littomore Hotel. ~4 hrs total from Wahroonga.</span></div></div>
       <div class="titem"><div class="tdot-col"><div class="tdot" style="background:#ede9fe;">🏎️</div><div class="tconnect"></div></div><div class="tcontent"><strong>Mt Panorama Lap — Saturday Morning</strong><span>Drive the iconic circuit before heading west. Windows down!</span></div></div>
-      <div class="titem"><div class="tdot-col"><div class="tdot" style="background:#dcfce7;">🦒</div><div class="tconnect"></div></div><div class="tcontent"><strong>Dubbo — Abel Tasman ✅</strong><span>Arrive Saturday arvo. Zoo Sunday. ~2 hrs from Bathurst.</span></div></div>
-      <div class="titem"><div class="tdot-col"><div class="tdot" style="background:#dbeafe;">🏡</div></div><div class="tcontent"><strong>Return to Sydney — Monday Afternoon</strong><span>Mitchell Hwy → Great Western. ~4 hrs home.</span></div></div>
+      <div class="titem"><div class="tdot-col"><div class="tdot" style="background:#dcfce7;">🦒</div><div class="tconnect"></div></div><div class="tcontent"><strong>Dubbo Zoo — Saturday Afternoon</strong><span>Arrive at Abel Tasman, then straight to the zoo! ~2 hrs from Bathurst.</span></div></div>
+      <div class="titem"><div class="tdot-col"><div class="tdot" style="background:#ffedd5;">🍽️</div><div class="tconnect"></div></div><div class="tcontent"><strong>Dinner at The Milestone — Saturday Night</strong><span>Great food in Dubbo. Well-earned feed after a big day!</span></div></div>
+      <div class="titem"><div class="tdot-col"><div class="tdot" style="background:#dbeafe;">🚲</div><div class="tconnect"></div></div><div class="tcontent"><strong>Zoo Bike Riding — Sunday</strong><span>Full day at the zoo on bikes! The best way to explore the open range.</span></div></div>
+      <div class="titem"><div class="tdot-col"><div class="tdot" style="background:#ffedd5;">🍽️</div><div class="tconnect"></div></div><div class="tcontent"><strong>Dinner at The Pastoral — Sunday Night</strong><span>Dubbo's finest. Perfect end to the zoo day.</span></div></div>
+      <div class="titem"><div class="tdot-col"><div class="tdot" style="background:#fef9c3;">🦇</div><div class="tconnect"></div></div><div class="tcontent"><strong>Wellington Caves — Monday 9:30 AM</strong><span>Stunning limestone caves & Cathedral Cave. ~1 hr from Dubbo.</span></div></div>
+      <div class="titem"><div class="tdot-col"><div class="tdot" style="background:#dbeafe;">🏡</div></div><div class="tcontent"><strong>Return to Sydney — Monday Afternoon</strong><span>Wellington → Mitchell Hwy → Great Western. ~4.5 hrs home.</span></div></div>
     </div>
   </div>
 </section>
@@ -1054,13 +1236,11 @@ footer strong { color: var(--dust); font-family: 'Bebas Neue', cursive; font-siz
     <div class="sec-label accent">🏨 Where We're Staying</div>
     <div class="sec-title dark-txt">Base <span class="accent">Camps</span></div>
     <div class="accom-grid">
-      <div class="accom-card">
-        <span class="night-badge badge-warn">⚠️ Friday Night — Not Booked Yet!</span>
-        <h3>🏁 Bathurst Options</h3>
-        <p>Book soon — Fri nights fill up fast</p>
-        <div class="book-option"><span>Rydges Mt Panorama</span><span><strong>~$250</strong> &nbsp;<a href="https://www.rydges.com/accommodation/bathurst-nsw/mount-panorama/" target="_blank">Book →</a></span></div>
-        <div class="book-option"><span>Mercure Bathurst</span><span><strong>~$180</strong> &nbsp;<a href="https://all.accor.com/hotel/8772/index.en.shtml" target="_blank">Book →</a></span></div>
-        <div class="book-option"><span>Bathurst Heritage Motor Inn</span><span><strong>~$120</strong> &nbsp;<a href="https://www.bathurstheritage.com.au" target="_blank">Book →</a></span></div>
+      <div class="accom-card booked">
+        <span class="night-badge badge-ok">✅ Friday Night — Booked!</span>
+        <h3>🏁 The Littomore Hotel</h3>
+        <p>Bathurst · Classic country hotel · Walking distance to town</p>
+        <div class="base-camp-badge">🏕️ Your Bathurst Base Camp — sorted!</div>
       </div>
       <div class="accom-card booked">
         <span class="night-badge badge-ok">✅ Sat & Sun — All Booked!</span>
@@ -1081,11 +1261,11 @@ footer strong { color: var(--dust); font-family: 'Bebas Neue', cursive; font-siz
       <button class="pub-tab" onclick="showPubs('bathurst', this)">🏁 Bathurst</button>
     </div>
     <div class="pub-list active" id="pubs-dubbo">
+      <div class="pub-row" style="border:2px solid var(--savanna);background:rgba(200,135,58,0.1);"><div class="pub-icon">🍽️</div><div><h4>The Milestone Hotel — Saturday Night Dinner ✅</h4><p>Booked! Classic pub dining · Great steaks · Family friendly</p><div class="pub-stars">⭐⭐⭐⭐⭐</div></div></div>
+      <div class="pub-row" style="border:2px solid var(--savanna);background:rgba(200,135,58,0.1);"><div class="pub-icon">🥩</div><div><h4>The Pastoral — Sunday Night Dinner ✅</h4><p>Booked! Dubbo's finest · Modern Australian · Perfect end to the zoo day</p><div class="pub-stars">⭐⭐⭐⭐⭐</div></div></div>
       <div class="pub-row"><div class="pub-icon">🏆</div><div><h4>Amaroo Hotel</h4><p>Classic country pub · Great bistro · Locals' favourite</p><div class="pub-stars">⭐⭐⭐⭐⭐</div></div></div>
       <div class="pub-row"><div class="pub-icon">🎖️</div><div><h4>Dubbo RSL Club</h4><p>Big meals · Family friendly · Perfect with kids</p><div class="pub-stars">⭐⭐⭐⭐</div></div></div>
       <div class="pub-row"><div class="pub-icon">🍻</div><div><h4>Macquarie Inn</h4><p>Solid mid-range · Cold beers · Easy parking</p><div class="pub-stars">⭐⭐⭐⭐</div></div></div>
-      <div class="pub-row"><div class="pub-icon">☀️</div><div><h4>The Oasis Hotel</h4><p>Good beer garden · Relaxed vibe · Great sunsets</p><div class="pub-stars">⭐⭐⭐⭐</div></div></div>
-      <div class="pub-row"><div class="pub-icon">🏛️</div><div><h4>Dundullimal Homestead Bar</h4><p>Heritage vibe · Unique atmosphere · Worth the visit</p><div class="pub-stars">⭐⭐⭐⭐</div></div></div>
     </div>
     <div class="pub-list" id="pubs-bathurst">
       <div class="pub-row"><div class="pub-icon">🏆</div><div><h4>Knickerbocker Hotel</h4><p>Bathurst institution · Great atmosphere on weekends</p><div class="pub-stars">⭐⭐⭐⭐⭐</div></div></div>
@@ -1138,8 +1318,12 @@ footer strong { color: var(--dust); font-family: 'Bebas Neue', cursive; font-siz
       <div class="pack-group">
         <div class="pack-group-title">📋 Admin</div>
         <div class="check-item" onclick="tog(this)"><input type="checkbox"><label>Zoo tickets (pre-booked)</label></div>
-        <div class="check-item" onclick="tog(this)"><input type="checkbox"><label>Bathurst hotel booked ⚠️</label></div>
-        <div class="check-item" onclick="tog(this)"><input type="checkbox"><label>Abel Tasman confirmation</label></div>
+        <div class="check-item" onclick="tog(this)"><input type="checkbox"><label>Littomore Hotel confirmation ✅</label></div>
+        <div class="check-item" onclick="tog(this)"><input type="checkbox"><label>Abel Tasman confirmation ✅</label></div>
+        <div class="check-item" onclick="tog(this)"><input type="checkbox"><label>Wellington Caves tour booked</label></div>
+        <div class="check-item" onclick="tog(this)"><input type="checkbox"><label>The Milestone booking (Sat)</label></div>
+        <div class="check-item" onclick="tog(this)"><input type="checkbox"><label>The Pastoral booking (Sun)</label></div>
+        <div class="check-item" onclick="tog(this)"><input type="checkbox"><label>Zoo bike hire booked 🚲</label></div>
         <div class="check-item" onclick="tog(this)"><input type="checkbox"><label>Cash for country pubs 💵</label></div>
         <div class="check-item" onclick="tog(this)"><input type="checkbox"><label>Download offline maps</label></div>
       </div>
@@ -1163,7 +1347,7 @@ footer strong { color: var(--dust); font-family: 'Bebas Neue', cursive; font-siz
 
 <footer>
   <strong>The SchuBangs Do Dubbo 🦒🏁</strong><br>
-  June 5–8, 2026 · Wahroonga → Bells Line → Bathurst → Dubbo<br><br>
+  June 5–8, 2026 · Wahroonga → Bathurst → Dubbo → Wellington Caves → Home<br><br>
   Made with ❤️ for the Schubert family
 </footer>
 
@@ -1182,7 +1366,7 @@ footer strong { color: var(--dust); font-family: 'Bebas Neue', cursive; font-siz
 // ═══════════════════════════════════════════════
 // CONFIG
 // ═══════════════════════════════════════════════
-const TFNSW_KEY = ''; // ← PASTE YOUR TFNSW API KEY HERE between the quotes
+const TFNSW_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJoMEdnRDNNVENxWm1HU3I4NzhEVjloVVNObmJUZGVuSEQ2NXBST0xTSXBjIiwiaWF0IjoxNzc2OTQ1NDgzfQ.9RxQPFKlceNtwnUsuVWqtKUIf8E9zvHi0EFLynycXPo';
 const TRIP_DEPARTURE = new Date('2026-06-05T17:00:00+10:00'); // Friday 5 June 2026, 5:00 PM
 
 // ═══════════════════════════════════════════════
@@ -1250,13 +1434,13 @@ updateCD();
 // WEATHER — Open-Meteo (no key needed)
 // ═══════════════════════════════════════════════
 const WAYPOINTS = [
-  { name: 'Wahroonga', lat: -33.716, lon: 151.114 },
-  { name: 'Kurrajong',  lat: -33.553, lon: 150.667 },
-  { name: 'Mt Tomah',   lat: -33.533, lon: 150.420 },
-  { name: 'Lithgow',    lat: -33.481, lon: 150.157 },
-  { name: 'Bathurst',   lat: -33.418, lon: 149.578 },
-  { name: 'Wellington', lat: -32.556, lon: 148.942 },
-  { name: 'Dubbo',      lat: -32.241, lon: 148.601 },
+  { name: 'Wahroonga', lat: -33.716, lon: 151.114, bom: 'http://www.bom.gov.au/places/nsw/wahroonga/' },
+  { name: 'Kurrajong',  lat: -33.553, lon: 150.667, bom: 'http://www.bom.gov.au/places/nsw/kurrajong/' },
+  { name: 'Mt Tomah',   lat: -33.533, lon: 150.420, bom: 'http://www.bom.gov.au/places/nsw/mount-tomah/' },
+  { name: 'Lithgow',    lat: -33.481, lon: 150.157, bom: 'http://www.bom.gov.au/places/nsw/lithgow/' },
+  { name: 'Bathurst',   lat: -33.418, lon: 149.578, bom: 'http://www.bom.gov.au/places/nsw/bathurst/' },
+  { name: 'Wellington', lat: -32.556, lon: 148.942, bom: 'http://www.bom.gov.au/places/nsw/wellington/' },
+  { name: 'Dubbo',      lat: -32.241, lon: 148.601, bom: 'http://www.bom.gov.au/places/nsw/dubbo/' },
 ];
 
 const WEATHER_MAP = {
@@ -1283,15 +1467,17 @@ async function loadWeather() {
         temp: Math.round(json.current_weather.temperature),
         emoji: wx.emoji,
         cond: wx.cond,
+        bom: wp.bom,
       };
     }));
     strip.innerHTML = results.map(r => `
-      <div class="wcard">
+      <a href="${r.bom}" target="_blank" class="wcard" style="text-decoration:none;color:inherit;transition:transform 0.2s,box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-4px) scale(1.04)';this.style.boxShadow='0 6px 20px rgba(0,0,0,0.15)';" onmouseout="this.style.transform='';this.style.boxShadow='';">
         <div class="wloc">${r.name}</div>
         <span class="wicon">${r.emoji}</span>
         <span class="wtemp">${r.temp}°</span>
         <div class="wcond">${r.cond}</div>
-      </div>
+        <div style="font-size:0.6rem;color:#4AABDB;font-weight:700;margin-top:0.3rem;letter-spacing:0.5px;">BOM FORECAST →</div>
+      </a>
     `).join('');
   } catch (e) {
     strip.innerHTML = '<div class="loading">Weather unavailable right now — try refreshing.</div>';
@@ -1433,6 +1619,16 @@ function showPubs(city, btn) {
   document.querySelectorAll('.pub-list').forEach(el => el.classList.remove('active'));
   document.querySelectorAll('.pub-tab').forEach(el => el.classList.remove('active'));
   document.getElementById('pubs-' + city).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ═══════════════════════════════════════════════
+// ZOO ACTIVITIES TABS
+// ═══════════════════════════════════════════════
+function showActs(key, btn) {
+  document.querySelectorAll('.act-list').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.act-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('acts-' + key).classList.add('active');
   btn.classList.add('active');
 }
 
